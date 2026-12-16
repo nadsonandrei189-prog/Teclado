@@ -28,8 +28,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
       - name: Install Android SDK platform
-        run: sdkmanager --install "platforms;android-36.1" "platform-tools"
+        run: sdkmanager --install "platforms;android-36.1"
 
       - name: Recreate Android project structure
         shell: bash
