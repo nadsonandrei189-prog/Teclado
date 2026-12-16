@@ -36,34 +36,36 @@ jobs:
       - name: Install Android SDK platform
         run: sdkmanager --install "platforms;android-36.1"
 
-      - name: Place Android files in Gradle source sets
+      - name: Recreate Android project structure
         shell: bash
         run: |
           set -euo pipefail
 
-          mkdir -p gradle/wrapper src/main/java src/test/java src/androidTest/java
-          mkdir -p src/main/res/{drawable,font,mipmap-anydpi-v26,mipmap-xxxhdpi,values,xml}
+          mkdir -p gradle/wrapper app/src/main/java app/src/test/java app/src/androidTest/java
+          mkdir -p app/src/main/res/{drawable,font,mipmap-anydpi-v26,mipmap-xxxhdpi,values,xml}
 
           cp gradle-wrapper.jar gradle/wrapper/gradle-wrapper.jar
           cp gradle-wrapper.properties gradle/wrapper/gradle-wrapper.properties
+          cp build.gradle.kts app/build.gradle.kts
+          cp proguard-rules.pro app/proguard-rules.pro
+          cp AndroidManifest.xml app/src/main/AndroidManifest.xml
           cp libs.versions.toml gradle/libs.versions.toml
-          cp AndroidManifest.xml src/main/AndroidManifest.xml
 
           for source in *.kt; do
             case "$source" in
-              *InstrumentedTest.kt) cp "$source" src/androidTest/java/ ;;
-              *Test.kt) cp "$source" src/test/java/ ;;
-              *) cp "$source" src/main/java/ ;;
+              *InstrumentedTest.kt) cp "$source" app/src/androidTest/java/ ;;
+              *Test.kt) cp "$source" app/src/test/java/ ;;
+              *) cp "$source" app/src/main/java/ ;;
             esac
           done
 
-          cp backup_rules.xml data_extraction_rules.xml method.xml src/main/res/xml/
-          cp colors.xml strings.xml themes.xml src/main/res/values/
-          cp ic_launcher_background.xml ic_launcher_foreground.xml src/main/res/drawable/
-          cp app_icon_foreground_1797398485531.jpg src/main/res/drawable/
-          cp ic_launcher.xml ic_launcher_round.xml src/main/res/mipmap-anydpi-v26/
-          cp ic_launcher.png ic_launcher_round.png src/main/res/mipmap-xxxhdpi/
-          cp inter.ttf plus_jakarta_sans.ttf src/main/res/font/
+          cp backup_rules.xml data_extraction_rules.xml method.xml app/src/main/res/xml/
+          cp colors.xml strings.xml themes.xml app/src/main/res/values/
+          cp ic_launcher_background.xml ic_launcher_foreground.xml app/src/main/res/drawable/
+          cp app_icon_foreground_1797398485531.jpg app/src/main/res/drawable/
+          cp ic_launcher.xml ic_launcher_round.xml app/src/main/res/mipmap-anydpi-v26/
+          cp ic_launcher.png ic_launcher_round.png app/src/main/res/mipmap-xxxhdpi/
+          cp inter.ttf plus_jakarta_sans.ttf app/src/main/res/font/
 
           chmod +x gradlew
 
@@ -89,6 +91,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: teclado-br-debug-apk
-          path: build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
