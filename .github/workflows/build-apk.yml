@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          mkdir -p app gradle/wrapper src/main/java src/test/java src/androidTest/java
+          mkdir -p gradle/wrapper src/main/java src/test/java src/androidTest/java
           mkdir -p src/main/res/{drawable,font,mipmap-anydpi-v26,mipmap-xxxhdpi,values,xml}
 
           cp gradle-wrapper.jar gradle/wrapper/gradle-wrapper.jar
